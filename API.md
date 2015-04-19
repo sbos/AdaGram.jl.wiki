@@ -44,3 +44,17 @@ Loads and returns saved `VectorModel` and `Dictionary` in a tuple.
 **save_model(path::String, vm::VectorModel, dict::Dictionary, min_prob=1e-5)**
 
 Saves `VectorModel` and `Dictionary` at `path` ignoring prototypes with prior probability less than `min_prob` in order to save disk space.
+
+## Working with a model
+
+**expected_pi{Tw <: Integer}(vm::VectorModel, w::Tw, min_prob=1e-3) → pi::Array{Float64}**
+
+Returns prior probability of each word prototype, optionally setting probabilities below `min_prob` to zero.
+
+**disambiguate{Tw <: Integer}(vm::VectorModel, x::Tw, context::AbstractArray{Tw, 1}, use_prior::Bool=true, min_prob::Float64=1e-3) → pi::Array{Float64}**
+
+Returns posterior probability of each word prototype given context words. By setting `use_prior` to `false`, uniform prior will be used instead of `expected_pi` (to which `min_prob` is passed).
+
+**log_skip_gram{T1 <: Integer, T2 <: Integer}(vm::VectorModel, w::T1, s::T2, v::T1) → Float32**
+
+Returns log probability of a context word `v` given input word `w` and its prototype `s`
